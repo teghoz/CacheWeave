@@ -30,6 +30,11 @@ jobs:
         with:
           fetch-depth: 0   # needed to read annotated tag messages
 
+      - name: Restore annotated tag
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: git fetch --force origin "+refs/tags/${env:GITHUB_REF_NAME}:refs/tags/${env:GITHUB_REF_NAME}"
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
