@@ -11,7 +11,7 @@ on:
       - '**'
 
 jobs:
-  # ── Modern .NET (net8 / net9 / net10) ────────────────────────────────────────
+  # ── Modern .NET (net8 / net9 / net10 / net11) ────────────────────────────────────────
   test:
     name: Build & Test (modern .NET)
     runs-on: ubuntu-latest
@@ -27,6 +27,7 @@ jobs:
             8.x
             9.x
             10.x
+            11.x
 
       - name: Restore dependencies
         run: dotnet restore CacheWeave.slnx --ignore-failed-sources
@@ -70,6 +71,7 @@ jobs:
             8.x
             9.x
             10.x
+            11.x
 
       - name: Restore dependencies
         shell: pwsh
