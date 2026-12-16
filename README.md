@@ -36,7 +36,7 @@ public async Task<IActionResult> GetProducts([FromQuery] int page = 1)
 | **Programmatic API** | `ICacheWeaveService` for `GetOrSetAsync`, `SetAsync`, `InvalidateAsync` |
 | **Fault-tolerant** | All cache I/O wrapped in try/catch — Redis outage degrades to cache-miss behaviour, never a 500 |
 | **7 providers** | Redis, InMemory, SQLite, NCache, DynamoDB, Memcached, FASTER KV |
-| **Multi-target** | `net8.0`, `net9.0`, `net10.0` |
+| **Multi-target** | `net8.0`, `net9.0`, `net10.0`, `net11.0` |
 | **.NET Framework 4.8** | `CacheWeave.Legacy` — programmatic caching for net48 without ASP.NET Core |
 
 ---
@@ -174,13 +174,13 @@ Multiple `[CacheWeaveEvict]` attributes are allowed on a single action.
 
 | Package | Backing store | `RemoveByPrefix` | Target frameworks |
 |---|---|---|---|
-| `CacheWeave.Redis` | StackExchange.Redis | Yes (SCAN + DEL) | net8/9/10 |
-| `CacheWeave.InMemory` | `IMemoryCache` | Yes (prefix scan) | net8/9/10 |
-| `CacheWeave.SQLite` | Microsoft.Data.Sqlite | Yes (SQL LIKE) | net8/9/10 |
-| `CacheWeave.NCache` | Alachisoft NCache | No | net8/9/10 |
-| `CacheWeave.DynamoDB` | AWS DynamoDB | No | net8/9/10 |
-| `CacheWeave.Memcached` | EnyimMemcachedCore | No | net8/9/10 |
-| `CacheWeave.Faster` | Microsoft FASTER KV | No | net8/9/10 |
+| `CacheWeave.Redis` | StackExchange.Redis | Yes (SCAN + DEL) | net8/9/10/11 |
+| `CacheWeave.InMemory` | `IMemoryCache` | Yes (prefix scan) | net8/9/10/11 |
+| `CacheWeave.SQLite` | Microsoft.Data.Sqlite | Yes (SQL LIKE) | net8/9/10/11 |
+| `CacheWeave.NCache` | Alachisoft NCache | No | net8/9/10/11 |
+| `CacheWeave.DynamoDB` | AWS DynamoDB | No | net8/9/10/11 |
+| `CacheWeave.Memcached` | EnyimMemcachedCore | No | net8/9/10/11 |
+| `CacheWeave.Faster` | Microsoft FASTER KV | No | net8/9/10/11 |
 | `CacheWeave.Legacy` | Redis, InMemory, SQLite, DynamoDB, NCache | Depends on provider | **net48** |
 
 ### Redis connection behaviour

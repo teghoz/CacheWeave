@@ -37,6 +37,7 @@ jobs:
             8.x
             9.x
             10.x
+            11.x
 
       - name: Resolve version and release notes
         id: meta
